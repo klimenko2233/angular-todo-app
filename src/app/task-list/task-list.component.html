@@ -1,0 +1,28 @@
+<div class="task-list">
+  <h2>Tasks List</h2>
+  <div *ngIf="tasks.length === 0" class="no-tasks">
+    No tasks. Add first task!
+  </div>
+  <div *ngFor="let task of tasks" class="task-item" [class.completed]="task.completed">
+    <div class="task-info">
+      <input
+        type="checkbox"
+        [checked]="task.completed"
+        (change)="toggleTask(task.id)"
+        class="task-checkbox"
+      >
+      <span class="task-title">{{ task.title }}</span>
+      <span class="task-priority" [class]="'priority-' + task.priority">
+        {{ task.priority === 'high' ? 'High' : task.priority === 'medium' ? 'Medium' : 'Low' }}
+      </span>
+      <span class="task-date">{{ task.createdAt | date:'dd.MM.yyyy HH:mm' }}</span>
+    </div>
+    <button
+      type="button"
+      (click)="deleteTask(task.id)"
+      class="btn btn-delete"
+    >
+      Delete
+    </button>
+  </div>
+</div>

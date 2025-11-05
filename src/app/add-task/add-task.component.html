@@ -1,0 +1,33 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+  <div class="form-group">
+    <label for="title">Task Title</label>
+    <input
+      type="text"
+      id="title"
+      formControlName="title"
+      placeholder="Enter task title"
+      class="form-control"
+    />
+    <div *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched" class="error-message">
+      <div *ngIf="taskForm.get('title')?.errors?.['required']" >
+        Task title is required.
+      </div>
+      <div *ngIf="taskForm.get('title')?.errors?.['minlength']" >
+        Task title must be at least 3 characters long.
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="priority">Priority</label>
+    <select id="priority" formControlName="priority" class="form-control">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+  </div>
+
+  <button type="submit" [disabled]="taskForm.invalid" class="btn btn-primary">
+    Add Task
+  </button>
+</form>
